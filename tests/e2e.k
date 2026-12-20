@@ -8,5 +8,6 @@ fn main() {
     let none = source_doc::extract_docs("// only regular comment\nfn f(){}");
     assert(!none.ok && none.rc == 1);
     assert(source_doc::doc_diagnostic(none.rc) == "no_doc_comments_found");
+    assert(source_doc::doc_diagnostic(99) == "unknown_error");
     print("E2E OK");
 }
