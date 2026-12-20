@@ -1,6 +1,6 @@
 # k-source-doc
 
-K0916 · 注释文档抽取 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0916 · 注释文档抽取 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 源码注释文档抽取器，解析紧邻声明前的 /// 文档注释行并剥离前缀空白，忽略普通 // 注释并在缺少有效摘要时报错。
 
@@ -11,7 +11,7 @@ K0916 · 注释文档抽取 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import source_doc;`：
 
 ```sh
-k add kense-labs/k-source-doc --version "^0.1.0"
+k add kense-labs/k-source-doc --version "^0.1.1"
 k lock
 k audit
 ```

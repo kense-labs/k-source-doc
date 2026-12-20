@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `8ed98a5a16feec5589b1b8c68e96b9c517d85c0a`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `92b38f5bd8720bde1be764865f5d61872cdcf34f`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为源码注释文档抽取器，解析紧邻声明前的 /// 文档注释行并剥离前缀空白，忽略普通 // 注释并在缺少有效摘要时报错。
 - [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 8 个，为假的有 8 个。
 - 输入边界为覆盖 /// 文档行、普通 // 注释、空行与混合块共 24 组文档抽取验证。
-- 契约文件 SHA-256 为 `43b3acf693067f87fe5e6fc0c55c62b3429a73e49dec78529d209859fc19f210`。
+- 契约文件 SHA-256 为 `025631dd935af163d437c082f5a7ef2b207678457fc5b7fbd313d5ede3d15a9d`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `        if core::is_doc_line(line) {` 改为 `        if starts_with(line, "//") {` 后，第 2 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `        if source_doc_core::is_doc_line(line) {` 改为 `        if starts_with(line, "//") {` 后，第 2 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
