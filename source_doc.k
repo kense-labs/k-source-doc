@@ -1,7 +1,7 @@
 namespace source_doc;
 
 import std;
-import .internal.core;
+import .internal.source_doc_core;
 
 struct DocBlock {
     ok:          bool = false,
@@ -24,7 +24,7 @@ fn extract_docs(src: const u8[:]) -> DocBlock {
         var end = pos;
         while end < src.len && src[end] != 10 { end += 1; }
         let line = trim(src[pos..end]);
-        if core::is_doc_line(line) {
+        if source_doc_core::is_doc_line(line) {
             let body = trim(line[3..line.len]);
             if body.len > 0 {
                 lines += 1;
